@@ -57,6 +57,9 @@
     pageAtlas: document.querySelector("#page-atlas"),
     pageAbout: document.querySelector("#page-about"),
     pageScale: document.querySelector("#page-scale"),
+    pageMap: document.querySelector("#page-map"),
+    pageHolidays: document.querySelector("#page-holidays"),
+    pageGlossary: document.querySelector("#page-glossary"),
     header: document.querySelector(".site-header"),
     navToggle: document.querySelector("#nav-toggle"),
     nav: document.querySelectorAll(".site-nav a, .logo"),
@@ -1024,6 +1027,9 @@
     "/sekty": "sects",
     "/masshtab": "scale",
     "/o-sajte": "about",
+    "/karta": "map",
+    "/prazdniki": "holidays",
+    "/glossariy": "glossary",
   };
 
   function closeNav() {
@@ -1063,15 +1069,18 @@
     state.view = v;
     if (v === "faiths") state.lens = "faiths";
     else if (v === "sects") state.lens = "sects";
-    else if (v === "home" || v === "about" || v === "scale") state.lens = "";
+    else if (v === "home" || v === "about" || v === "scale" || v === "map" || v === "holidays" || v === "glossary") state.lens = "";
     closeNav();
-    const atlas = v !== "home" && v !== "about" && v !== "scale";
+    const atlas = v !== "home" && v !== "about" && v !== "scale" && v !== "map" && v !== "holidays" && v !== "glossary";
     el.pageHome.classList.toggle("hidden", v !== "home");
     el.pageAbout.classList.toggle("hidden", v !== "about");
     if (el.pageScale) el.pageScale.classList.toggle("hidden", v !== "scale");
+    if (el.pageMap) el.pageMap.classList.toggle("hidden", v !== "map");
+    if (el.pageHolidays) el.pageHolidays.classList.toggle("hidden", v !== "holidays");
+    if (el.pageGlossary) el.pageGlossary.classList.toggle("hidden", v !== "glossary");
     el.pageAtlas.classList.toggle("hidden", !atlas);
     document.querySelectorAll(".site-nav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === v));
-    const want = { timeline: "/drevo", tree: "/vetvi", catalog: "/katalog", myths: "/panteony", lore: state.loreId ? "/mify/" + state.loreId : "/mify", home: "/", about: "/o-sajte", scale: "/masshtab", faiths: "/religii", sects: "/sekty" }[v];
+    const want = { timeline: "/drevo", tree: "/vetvi", catalog: "/katalog", myths: "/panteony", lore: state.loreId ? "/mify/" + state.loreId : "/mify", home: "/", about: "/o-sajte", scale: "/masshtab", faiths: "/religii", sects: "/sekty", map: "/karta", holidays: "/prazdniki", glossary: "/glossariy" }[v];
     const pin = state.keepHash;
     if (pin) {
       if (location.hash.replace(/^#/, "") !== pin) history.replaceState(null, "", "#" + pin);
@@ -1087,9 +1096,15 @@
       lore: "Мифологии — Древо вер",
       faiths: "Религии — Древо вер",
       sects: "Секты и толки — Древо вер",
+      map: "Карта мира — Древо вер",
+      holidays: "Праздники — Древо вер",
+      glossary: "Глоссарий — Древо вер",
     };
     document.title = titles[v] || titles.home;
     if (v === "scale") renderScale();
+    if (v === "map") renderMapPage();
+    if (v === "holidays") renderHolidaysPage();
+    if (v === "glossary") renderGlossaryPage();
     if (!atlas) return;
     const hero = {
       timeline: {
