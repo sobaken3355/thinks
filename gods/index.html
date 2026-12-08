@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100e0c" />
+  <title>Древо вер — религии, толки, мифы</title>
+  <meta name="description" content="Сайт о религиях, сектах, оккультных движениях и мифологиях мира: древо расколов, описания и отдельные статьи по мифам." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo" href="#/" data-nav="home">Древо <em>вер</em></a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Разделы сайта">
+        <a href="#/" data-nav="home">Главная</a>
+        <a href="#/drevo" data-nav="timeline">Древо</a>
+        <a href="#/vetvi" data-nav="tree">Ветви</a>
+        <a href="#/religii" data-nav="faiths">Религии</a>
+        <a href="#/sekty" data-nav="sects">Секты</a>
+        <a href="#/mify" data-nav="lore">Мифы</a>
+        <a href="#/panteony" data-nav="myths">Боги</a>
+        <a href="#/katalog" data-nav="catalog">Каталог</a>
+        <a href="#/masshtab" data-nav="scale">Масштаб</a>
+        <a href="#/o-sajte" data-nav="about">О сайте</a>
+      </nav>
+    </header>
+
+    <section id="page-home" class="page-home">
+      <div class="home-hero">
+        <p class="kicker">сайт-атлас · 2026</p>
+        <h1>Религии, толки<br /><em>и мифологии</em></h1>
+        <p class="lede">
+          Не приложение и не таблица: страницы сверху. На компьютере — широкое древо и сравнение.
+          На телефоне — то же меню, карточки в столбик, свайп по векам.
+          Веры, секты и оккультные движения — на одном дереве, без любимчиков.
+          Мифы — отдельной вкладкой: космогония, цикл, что стало с культом.
+        </p>
+        <div class="home-cta">
+          <a class="btn-gold" href="#/drevo">Хронодрево</a>
+          <a class="btn-ghost" href="#/mify">Мифологии</a>
+        </div>
+      </div>
+
+      <div class="home-stats" aria-label="Масштаб">
+        <div class="stat" data-type="abrahamic"><b>2,3 млрд</b><span>христиане</span></div>
+        <div class="stat" data-type="abrahamic"><b>2,0 млрд</b><span>мусульмане</span></div>
+        <div class="stat"><b>1,9 млрд</b><span>вне религий</span></div>
+        <div class="stat" data-type="dharmic"><b>1,2 млрд</b><span>индуисты</span></div>
+        <div class="stat"><b>~10 тыс.</b><span>религий в сводах</span></div>
+        <div class="stat"><b>~47 тыс.</b><span>христ. деноминаций</span></div>
+      </div>
+
+      <div class="scale-teaser">
+        <p>
+          Энциклопедии считают <b>около 10 000</b> отдельных религий и
+          <b>45–47 000</b> христианских деноминаций (часто — юрлица по странам).
+          Мелких новых движений — десятки или сотни тысяч.
+          На этом сайте — карта <b>заметных</b> стволов и расколов, не перепись каждого зала.
+        </p>
+        <a class="btn-ghost" href="#/masshtab">Как считают тысячи</a>
+      </div>
+
+      <div class="home-grid">
+        <a class="home-tile" href="#/drevo">
+          <small>страница</small>
+          <h2>Древо</h2>
+          <p>Время слева направо до 2026. Нажмите карточку — описание, основатель, отличие от родителя.</p>
+        </a>
+        <a class="home-tile" href="#/vetvi">
+          <small>страница</small>
+          <h2>Ветви</h2>
+          <p>Католики и старообрядцы, сунна и салафиты, дигамбары, гелуг, викка, новые религии Азии — сучья с подписью «чем не то».</p>
+        </a>
+        <a class="home-tile" href="#/religii">
+          <small>страница</small>
+          <h2>Религии</h2>
+          <p>Стволы без мелких школ: христианство, ислам, буддизм, синто, телема — самостоятельные веры рядом, без акцента на одну.</p>
+        </a>
+        <a class="home-tile" href="#/sekty">
+          <small>страница</small>
+          <h2>Секты</h2>
+          <p>Толки отдельно от вер: амиши, ЮСМАЛОС, Виссарион, салафиты, хабад, раэлиты — живые и исчезнувшие, «чем не сосед».</p>
+        </a>
+        <a class="home-tile gold" href="#/mify">
+          <small>страница</small>
+          <h2>Мифы</h2>
+          <p>Не карточки богов, а целые миры: как возник космос, главный цикл, смерть и что стало с культом.</p>
+        </a>
+        <a class="home-tile" href="#/panteony">
+          <small>страница</small>
+          <h2>Боги</h2>
+          <p>Имена и сюжеты: Олимп, асы, Нил, славяне, ориша, ками, Веды. Сферы — один громовик в разных мифах.</p>
+        </a>
+        <a class="home-tile" href="#/masshtab">
+          <small>страница</small>
+          <h2>Масштаб</h2>
+          <p>Почему в интернете «4 000–10 000 религий» и «47 000 деноминаций», а на древе — сотни имен и полки «тысяч».</p>
+        </a>
+      </div>
+
+      <div class="home-note">
+        <h3>Как смотреть с телефона и с компьютера</h3>
+        <p>
+          Сверху — обычное меню сайта (на телефоне кнопка «меню»).
+          «Религии» и «Секты» — разные страницы. «Мифы» — космогонии; «Боги» — лица.
+          На древе ось доходит до 2026. «Масштаб» — как энциклопедии считают тысячи. Фильтр «Стволы / Ветви / Толки» сужает густое дерево.
+          Клик по имени — суть, отличие, происхождение, соседние расколы.
+        </p>
+      </div>
+    </section>
+
+    <section id="page-about" class="page-about hidden">
+      <header class="page-hero">
+        <p class="crumb"><a href="#/">Главная</a> · О сайте</p>
+        <p class="kicker">честность схемы</p>
+        <h1>Это сайт, не «все религии мира»</h1>
+        <p class="lede">Тысячи этнорелигий не имеют статьи в справочнике. Здесь — стволы, живые системы, исторические пантеоны и главные расколы.</p>
+      </header>
+      <div class="about-body">
+        <p>Даты — вехи, не день рождения культа. Сикхизм не секта индуизма. Ислам не «дочь» иудаизма: общий авраамический корень, разные откровения.</p>
+        <p>Слово «секта» на сайте значит толк, раскол, школу — не ругательство. Страница «Секты» прячет стволы; страница «Религии» прячет школы. Оккультные и новые движения стоят в том же ряду, что и старые церкви: без любимой ветки на главной.</p>
+        <p>Вкладка «Мифы» — целые мифологии (космогония, цикл, участь культа). Вкладка «Боги» — отдельные лица и архетипы. У Яхве, Троицы и Аллаха нет теогонии: в зале богов они как Единый, не «бог среди богов».</p>
+        <p>Численность людей на главной — Pew Research, оценка 2020/2025. «Вне религий» — статистика, не религия на древе.</p>
+        <p>Счёт «сколько религий в мире» зависит от линейки. Одни своды дают ~4 000–10 000 традиций (включая вымершие и этнокульты без европейского имени). Центр изучения мирового христианства (Gordon-Conwell / IBMR 2024) каталогизирует порядка <b>47 000</b> христианских деноминаций — потому что считает национальные сети и независимые залы отдельно. Это не 47 000 разных богов. Страница <a href="#/masshtab">Масштаб</a> показывает, как эти тысячи соотносятся с картой сайта.</p>
+      </div>
+    </section>
+
+    <section id="page-scale" class="page-scale hidden">
+      <header class="page-hero">
+        <p class="crumb"><a href="#/">Главная</a> · Масштаб</p>
+        <p class="kicker">как считают тысячи</p>
+        <h1>Не 400 карточек<br /><em>и не 10 000 богов</em></h1>
+        <p class="lede">Точного числа нет: нет общего правила, где кончается «религия» и начинается «толк». Ниже — оценки сводов и то, что реально лежит на этом древе.</p>
+      </header>
+      <div class="scale-body">
+        <div class="scale-kpis">
+          <div class="scale-kpi"><b id="scale-site-n">—</b><span>узлов на этом сайте</span></div>
+          <div class="scale-kpi"><b>~10 000</b><span>религий в WCE / обзорах</span></div>
+          <div class="scale-kpi"><b>~47 000</b><span>христ. деноминаций (CSGC 2024)</span></div>
+          <div class="scale-kpi"><b>∞ мелких</b><span>НРД и залов без карточки</span></div>
+        </div>
+
+        <figure class="iceberg" aria-label="Люди и имена">
+          <figcaption>Люди мира и имена культов — разные оси</figcaption>
+          <div class="ice-row"><span>4 крупные религии + «вне религий»</span><i style="width:97%"></i><em>~97% людей</em></div>
+          <div class="ice-row gold"><span>Все прочие религии вместе</span><i style="width:8%"></i><em>~2–3% людей</em></div>
+          <p class="muted">Христианство, ислам, индуизм, буддизм держат большую часть человечества. Тысячи остальных традиций — узкие. Древо рисует <em>имена</em>, не пропорционально миллиардам.</p>
+        </figure>
+
+        <h2>Откуда цифры интернета</h2>
+        <ul class="scale-list">
+          <li><b>~4 000–10 000 религий.</b> Популярная вилка. Верх (около 10 000) — порядок World Christian Encyclopedia: этнорелигии + исторические культы + мировые веры. Низ (~4 000) часто включает вымершие и спорит, что считать отдельным.</li>
+          <li><b>~45–47 000 христианских деноминаций.</b> Center for the Study of Global Christianity / International Bulletin of Mission Research, 2024: «47 000 denominations». Считают <em>именованные сети по странам</em>, не 47 000 богословий. Независимый зал в Лагосе и зал в Сеуле — две строки.</li>
+          <li><b>Десятки / сотни тысяч мелких НРД.</b> Нет переписи. Большинство кружков не переживают основателя. Энциклопедия физически не успевает.</li>
+        </ul>
+
+        <h2>Что на полках этого древа</h2>
+        <p class="muted" id="scale-shelf-note">На хронодреве и в сектах появились узлы-полки: не одна церковь, а оценка «тысяч». Нажмите имя — честный текст, не фальшивые 10 000 пустых карточек.</p>
+        <div class="scale-bars" id="scale-bars"></div>
+
+        <div class="scale-cta">
+          <a class="btn-gold" href="#/drevo">Смотреть полки на древе</a>
+          <a class="btn-ghost" href="#/sekty">Секты, включая полки</a>
+        </div>
+      </div>
+    </section>
+
+    <div id="page-atlas" class="hidden">
+      <header class="page-hero">
+        <p class="crumb"><a href="#/">Главная</a> · <span id="crumb-here">Древо</span></p>
+        <p class="kicker" id="page-kicker">раздел</p>
+        <h1 id="page-title">Хронодрево</h1>
+        <p class="lede" id="page-lede"></p>
+      </header>
+
+      <div class="toolbar">
+        <div class="toolbar-inner">
+          <div class="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#f4eee4" stroke-width="2"/>
+              <path d="M20 20l-3.5-3.5" stroke="#f4eee4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="q" type="search" placeholder="Найти: Перун, викка, сунна, Калевала…" autocomplete="off" />
+          </div>
+          <div class="views dens" title="Насколько глубоко ветвить">
+            <button type="button" data-density="trunk">Стволы</button>
+            <button type="button" data-density="archetypes">Ветви</button>
+            <button type="button" data-density="all" class="active">Толки</button>
+          </div>
+          <div class="views dens" title="Религии или секты">
+            <button type="button" data-lens="" class="active">Все</button>
+            <button type="button" data-lens="faiths">Религии</button>
+            <button type="button" data-lens="sects">Секты</button>
+          </div>
+          <button type="button" class="tool-btn" id="btn-firsts" title="Только «первые»">Первые</button>
+          <button type="button" class="tool-btn" id="btn-now" title="Прокрутить древо к XX–XXI векам">к 2026</button>
+          <button type="button" class="tool-btn" id="reset-layout" title="Сбросить сдвиги карточек">Сброс</button>
+          <div class="zoom">
+            <button type="button" id="zoom-out" title="Мельче">−</button>
+            <button type="button" id="zoom-in" title="Крупнее">+</button>
+          </div>
+        </div>
+        <div class="toolbar-inner sub">
+          <div class="filters" id="filters"></div>
+        </div>
+      </div>
+
+      <p class="hint-bar" id="hint"></p>
+      <div id="pin-tray" class="pin-tray hidden"></div>
+
+      <main class="stage">
+        <section id="timeline"></section>
+        <section id="families" class="families hidden"></section>
+        <section id="catalog" class="catalog hidden"></section>
+        <section id="lore" class="lore hidden"></section>
+        <section id="myths" class="myths hidden"></section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="#/">Древо <em>вер</em></a>
+          <p>Сайт-атлас религий, толков, оккультных движений и мифологий. Открывается и на широком экране, и на телефоне.</p>
+        </div>
+        <nav>
+          <a href="#/drevo">Древо</a>
+          <a href="#/vetvi">Ветви</a>
+          <a href="#/religii">Религии</a>
+          <a href="#/sekty">Секты</a>
+          <a href="#/mify">Мифы</a>
+          <a href="#/panteony">Боги</a>
+          <a href="#/katalog">Каталог</a>
+          <a href="#/masshtab">Масштаб</a>
+          <a href="#/o-sajte">О сайте</a>
+        </nav>
+        <p class="foot-note">
+          Даты — вехи. «Все религии, которые были» буквально не помещаются: тысячи безымянных культов.
+          Сикхизм не секта индуизма; ислам не дочь иудаизма.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="compare-dock" class="compare-dock hidden"></div>
+  <div class="drawer-bg" id="drawer-bg"></div>
+  <aside class="drawer" id="drawer" aria-live="polite">
+    <button class="close-x" id="close-drawer" aria-label="Закрыть">×</button>
+    <div class="drawer-inner" id="drawer-inner"></div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/extra.js"></script>
+  <script src="js/schisms.js"></script>
+  <script src="js/more-sects.js"></script>
+  <script src="js/describe.js"></script>
+  <script src="js/branches-late.js"></script>
+  <script src="js/more-cults.js"></script>
+  <script src="js/nrm-wave.js"></script>
+  <script src="js/folk-more.js"></script>
+  <script src="js/sects-world.js"></script>
+  <script src="js/sects-messianic.js"></script>
+  <script src="js/scale-denoms.js"></script>
+  <script src="js/gods.js"></script>
+  <script src="js/gods-more.js"></script>
+  <script src="js/occult-gods.js"></script>
+  <script src="js/mythologies.js"></script>
+  <script src="js/mythologies-more.js"></script>
+  <script src="js/app.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2e8791f0f7ac2e1',t:'MTc4NzMwMzA5Ng=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
