@@ -130,7 +130,7 @@
 
     /* ---------- секции ---------- */
     el("stat-cards").innerHTML = cards.map((c) =>
-      '<div class="st-card"><b>' + esc(String(c[1])) + "</b><span>" + t(c[0]) + "</span><em>" + esc(c[2]) + "</em></div>").join("");
+      '<div class="st-card"><b>' + esc(String(c[1])) + "</b><span>" + t(c[0]) + "</span><em>" + t(c[0] + ".sub") + "</em></div>").join("");
 
     el("stat-lanes").innerHTML = bars(godsByType);
 

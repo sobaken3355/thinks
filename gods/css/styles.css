@@ -1600,3 +1600,11 @@ button, a, .chip, .leaf, .card, .god-card, .node { touch-action: manipulation; }
 .micro circle { stroke:#100e0c; stroke-width:.8; cursor:pointer; }
 .micro.dim { opacity:.15; pointer-events:none; }
 .micro.sel circle { stroke:var(--gold); stroke-width:1.6; }
+
+/* v2 fix: legend wraps on narrow screens */
+.map-legend .lg-row { display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; width:100%; }
+.map-legend .lg-i { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; font-size:12px; }
+.map-legend .lg-i i { width:9px; height:9px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+.map-legend .lg-lab { color:var(--faint); }
+.map-legend .lg-scale { flex:1 1 120px; min-width:80px; height:8px; border-radius:6px; background:linear-gradient(90deg,#1c1713,#d4a84b); }
+@media (max-width:640px){ .map-legend { gap:6px; } .map-legend .lg-row{ gap:5px 10px; } }

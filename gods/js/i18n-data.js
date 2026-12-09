@@ -300,6 +300,31 @@
     },
   };
   Object.keys(EXTRA2).forEach((l) => Object.assign(I18N[l], EXTRA2[l]));
+  const EXTRA3 = {
+    ru: {
+      "stat.c.relig.sub": "религий и толков в сводах", "stat.c.types.sub": "полос ветвей и направлений",
+      "stat.c.gods.sub": "богов в каталоге", "stat.c.pan.sub": "пантеонов",
+      "stat.c.myths.sub": "мифологий и традиций", "stat.c.hol.sub": "праздников в календаре",
+      "stat.c.gloss.sub": "терминов в глоссарии", "stat.c.map.sub": "стран и территорий на карте",
+      "stat.c.micro.sub": "микрогосударств-точек", "stat.c.year.sub": "текущая эпоха на карте",
+    },
+    en: {
+      "stat.c.relig.sub": "religions and currents in the atlas", "stat.c.types.sub": "lanes of branches and movements",
+      "stat.c.gods.sub": "gods in the catalog", "stat.c.pan.sub": "pantheons",
+      "stat.c.myths.sub": "mythologies and traditions", "stat.c.hol.sub": "holidays in the calendar",
+      "stat.c.gloss.sub": "glossary terms", "stat.c.map.sub": "countries and territories on the map",
+      "stat.c.micro.sub": "microstate markers", "stat.c.year.sub": "current map era",
+    },
+    pl: {
+      "stat.c.relig.sub": "religii i odłamów w atlasie", "stat.c.types.sub": "pasów gałęzi i ruchów",
+      "stat.c.gods.sub": "bogów w katalogu", "stat.c.pan.sub": "panteonów",
+      "stat.c.myths.sub": "mitologii i tradycji", "stat.c.hol.sub": "świąt w kalendarzu",
+      "stat.c.gloss.sub": "haseł w glosariuszu", "stat.c.map.sub": "krajów i terytoriów na mapie",
+      "stat.c.micro.sub": "punktów-mikropaństw", "stat.c.year.sub": "aktualna epoka mapy",
+    },
+  };
+  Object.keys(EXTRA3).forEach((l) => Object.assign(I18N[l], EXTRA3[l]));
+
 
 
 
