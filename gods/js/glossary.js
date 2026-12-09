@@ -144,23 +144,24 @@ const GLOSS_GROUPS = [
     let html = "";
     let total = 0;
     for (const g of GLOSS_GROUPS) {
-      const terms = g.terms.filter((x) => !st.q || (x.t + " " + x.d).toLowerCase().includes(st.q));
+      const terms = g.terms.filter((x) => !st.q || (x.t + " " + x.d + " " + loc(x, "t") + " " + loc(x, "d")).toLowerCase().includes(st.q));
       if (!terms.length) continue;
       total += terms.length;
-      html += `<section class="gloss-group"><h3>${g.title}<span>${terms.length}</span></h3><div class="gloss-cards">`;
+      html += `<section class="gloss-group"><h3>${loc(g, "title")}<span>${terms.length}</span></h3><div class="gloss-cards">`;
       html += terms
         .map(
           (x) => `<article class="term-card">
-            <h4>${x.t}</h4>
-            <p>${x.d}</p>
+            <h4>${loc(x, "t")}</h4>
+            <p>${loc(x, "d")}</p>
             ${x.link ? `<a class="term-link" href="${x.link[0]}">→ ${x.link[1]}</a>` : ""}
           </article>`
         )
         .join("");
       html += `</div></section>`;
     }
-    if (!html) html = `<p class="cal-empty">Ничего не найдено.</p>`;
-    list.innerHTML = `<p class="gloss-count">${total} ${plural(total)}</p>` + html;
+    if (!html) html = `<p class="cal-empty">${t("gloss.empty")}</p>`;
+    const countLabel = LANG === "en" ? (total === 1 ? "term" : "terms") : LANG === "pl" ? (total === 1 ? "hasło" : (total % 10 >= 2 && total % 10 <= 4 && (total % 100 < 12 || total % 100 > 14) ? "hasła" : "haseł")) : plural(total);
+    list.innerHTML = `<p class="gloss-count">${total} ${countLabel}</p>` + html;
   }
   function plural(n) {
     const a = n % 10, b = n % 100;

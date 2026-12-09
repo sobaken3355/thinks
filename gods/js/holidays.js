@@ -123,9 +123,17 @@ const HOLIDAYS = [
     chips = document.getElementById("hol-rel");
     list = document.getElementById("hol-list");
     search = document.getElementById("hol-search");
+    renderChips();
+    search.addEventListener("input", () => {
+      st.q = search.value.trim().toLowerCase();
+      render();
+    });
+  }
+
+  function renderChips() {
     chips.innerHTML =
-      `<button type="button" data-rel="all" class="chip on">Все</button>` +
-      HOL_RELIGIONS.map((r) => `<button type="button" data-rel="${r.id}" class="chip"><span class="dot" style="background:${r.color}"></span>${r.label}</button>`).join("");
+      `<button type="button" data-rel="all" class="chip ${st.rel === "all" ? "on" : ""}">${t("hol.rel.all")}</button>` +
+      HOL_RELIGIONS.map((r) => `<button type="button" data-rel="${r.id}" class="chip ${st.rel === r.id ? "on" : ""}"><span class="dot" style="background:${r.color}"></span>${t("hol.rel." + r.id)}</button>`).join("");
     chips.querySelectorAll(".chip").forEach((b) =>
       b.addEventListener("click", () => {
         st.rel = b.dataset.rel;
@@ -133,16 +141,12 @@ const HOLIDAYS = [
         render();
       })
     );
-    search.addEventListener("input", () => {
-      st.q = search.value.trim().toLowerCase();
-      render();
-    });
   }
 
   function matches(h) {
     if (st.rel !== "all" && h.rel !== st.rel) return false;
     if (!st.q) return true;
-    return (h.name + " " + h.desc + " " + (h.when || "")).toLowerCase().includes(st.q);
+    return (h.name + " " + h.desc + " " + (h.when || "") + " " + loc(h, "name") + " " + loc(h, "desc") + " " + loc(h, "when")).toLowerCase().includes(st.q);
   }
 
   function render() {
@@ -151,29 +155,30 @@ const HOLIDAYS = [
     for (let m = 0; m < 12; m++) {
       const items = HOLIDAYS.filter((h) => h.m === m + 1 && matches(h)).sort((a, b) => a.d - b.d);
       if (!items.length) continue;
-      html += `<section class="cal-month"><h3>${HOL_MONTHS[m]}<span>${items.length}</span></h3><div class="cal-cards">`;
+      html += `<section class="cal-month"><h3>${t("months." + m)}<span>${items.length}</span></h3><div class="cal-cards">`;
       html += items
         .map((h) => {
           const rel = relById[h.rel];
           return `<article class="hol-card">
-            <div class="hc-date"><b>${h.d}</b><span>${HOL_MONTHS_SHORT[m]}</span></div>
+            <div class="hc-date"><b>${h.d}</b><span>${t("mshort." + m)}</span></div>
             <div class="hc-body">
-              <h4>${h.name}</h4>
-              <span class="hc-rel"><i class="dot" style="background:${rel.color}"></i>${rel.label}</span>
-              ${h.when ? `<p class="hc-when">${h.when}</p>` : ""}
-              <p class="hc-desc">${h.desc}</p>
+              <h4>${loc(h, "name")}</h4>
+              <span class="hc-rel"><i class="dot" style="background:${rel.color}"></i>${t("hol.rel." + h.rel)}</span>
+              ${loc(h, "when") ? `<p class="hc-when">${loc(h, "when")}</p>` : ""}
+              <p class="hc-desc">${loc(h, "desc")}</p>
             </div>
           </article>`;
         })
         .join("");
       html += `</div></section>`;
     }
-    if (!html) html = `<p class="cal-empty">Ничего не найдено. Попробуйте другое слово или снимите фильтр.</p>`;
+    if (!html) html = `<p class="cal-empty">${t("hol.empty")}</p>`;
     list.innerHTML = html;
   }
 
   window.renderHolidaysPage = function () {
     if (!inited) init();
+    else if (chips) renderChips();
     render();
   };
 })();
