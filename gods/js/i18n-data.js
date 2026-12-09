@@ -350,6 +350,12 @@
     ["#page-home .home-hero .btn-ghost", "home.cta2"],
     ["#page-home .home-note h3", "home.note.h"],
     ["#page-home .home-note p", "home.note.p"],
+    ["#page-home .home-stats .stat:nth-child(1) span", "home.stats.1"],
+    ["#page-home .home-stats .stat:nth-child(2) span", "home.stats.2"],
+    ["#page-home .home-stats .stat:nth-child(3) span", "home.stats.3"],
+    ["#page-home .home-stats .stat:nth-child(4) span", "home.stats.4"],
+    ["#page-home .home-stats .stat:nth-child(5) span", "home.stats.5"],
+    ["#page-home .home-stats .stat:nth-child(6) span", "home.stats.6"],
     ["#page-map h1", "map.title"], ["#page-map .page-hero .kicker", "map.kicker"], ["#page-map .page-hero .lede", "map.lede"],
     ["#map-reset", "map.reset"],
     ["#page-holidays h1", "hol.title"], ["#page-holidays .page-hero .kicker", "hol.kicker"], ["#page-holidays .page-hero .lede", "hol.lede"],
@@ -376,6 +382,9 @@
     setText("#page-home .home-hero h1", ""); setHTML("#page-home .home-hero h1", t("home.title"));
     const lede = document.querySelector("#page-home .home-hero .lede"); if (lede) lede.textContent = t("home.lede");
     const foot = document.querySelector(".site-footer .foot-grid > div > p"); if (foot) foot.textContent = t("foot.about");
+    document.querySelectorAll(".logo").forEach((logo) => {
+      logo.innerHTML = LANG === "en" ? "Tree of <em>Faiths</em>" : LANG === "pl" ? "Drzewo <em>Wiar</em>" : "Древо <em>вер</em>";
+    });
     Object.keys(TILE).forEach((k) => {
       const tile = document.querySelector(".home-tile[href='" + HREF[k] + "']");
       if (!tile) return;

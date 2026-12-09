@@ -106,9 +106,9 @@
   function matchesQuery(r) {
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
-    const blob = [r.name, r.founder, r.region, r.idea, r.about, r.differs, r.yearLabel, ...(r.texts || []), ...(r.firsts || [])]
-      .join(" ")
-      .toLowerCase();
+    const vals = [r.name, r.founder, r.region, r.idea, r.about, r.differs, r.yearLabel, ...(r.texts || []), ...(r.firsts || [])];
+    const tx = (window.i18nText ? vals.map((x) => window.i18nText(x)) : []);
+    const blob = vals.concat(tx).join(" ").toLowerCase();
     return blob.includes(q);
   }
 
@@ -116,9 +116,9 @@
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
     const rel = byId[g.religion];
-    const blob = [g.name, ...(g.aka || []), g.origin, g.story, g.about, g.domain, rel && rel.name]
-      .join(" ")
-      .toLowerCase();
+    const vals = [g.name, ...(g.aka || []), g.origin, g.story, g.about, g.domain, rel && rel.name];
+    const tx = (window.i18nText ? vals.map((x) => window.i18nText(x)) : []);
+    const blob = vals.concat(tx).join(" ").toLowerCase();
     return blob.includes(q);
   }
 
@@ -582,9 +582,9 @@
   function mythMatches(m) {
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
-    const blob = [m.name, m.region, m.era, m.differs, m.cosmogony, m.cycle, m.rites, m.afterlife, m.fate, ...(m.sources || [])]
-      .join(" ")
-      .toLowerCase();
+    const vals = [m.name, m.region, m.era, m.differs, m.cosmogony, m.cycle, m.rites, m.afterlife, m.fate, ...(m.sources || [])];
+    const tx = (window.i18nText ? vals.map((x) => window.i18nText(x)) : []);
+    const blob = vals.concat(tx).join(" ").toLowerCase();
     return blob.includes(q);
   }
 
@@ -781,7 +781,7 @@
       ${
         kids.length
           ? `<div class="block"><div class="lbl">Толки и секты внутри</div><div class="kids">${kids
-              .map((k) => `<button data-id="${k.id}">${k.name}<small>${(k.differs || KIND_RU[k.kind] || "").slice(0, 140)}</small></button>`)
+              .map((k) => `<button data-id="${k.id}">${k.name}<small>${(window.i18nText ? window.i18nText(k.differs || KIND_RU[k.kind] || "") : (k.differs || KIND_RU[k.kind] || "")).slice(0, 140)}</small></button>`)
               .join("")}</div></div>`
           : ""
       }
@@ -789,7 +789,7 @@
         sibs.length
           ? `<div class="block"><div class="lbl">Соседние толки — чем не они</div><div class="kids">${sibs
               .slice(0, 14)
-              .map((k) => `<button data-id="${k.id}">${k.name}<small>${(k.differs || "").slice(0, 140)}</small></button>`)
+              .map((k) => `<button data-id="${k.id}">${k.name}<small>${(window.i18nText ? window.i18nText(k.differs || "") : (k.differs || "")).slice(0, 140)}</small></button>`)
               .join("")}</div></div>`
           : ""
       }
